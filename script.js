@@ -1,6 +1,6 @@
 document.addEventListener('DOMContentLoaded', () => {
     const activeLink = document.querySelector('.submenu a.bg-gray-800.text-white');
-    const activeMenu = activeLink ? activeLink.closest('.submenu') : document.getElementById('dashboard');
+    const activeMenu = activeLink ? activeLink.closest('.submenu') : null;
     const activeIcon = activeMenu ? document.getElementById(activeMenu.id + '-icon') : null;
 
     if (activeMenu && activeIcon) {

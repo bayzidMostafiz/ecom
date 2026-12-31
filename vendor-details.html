@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vendor Details - E-Commerce Admin Dashboard</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Configure Tailwind for Dark Mode -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Poppins', 'sans-serif'],
+                        heading: ['Lato', 'sans-serif'],
+                    },
+                },
+            },
+        }
+    </script>
+
+    <!-- Google Fonts: Lato & Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700;900&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- External CSS File -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-gray-100 dark:bg-gray-900 font-sans antialiased text-gray-900 dark:text-gray-200 transition-colors duration-300">
+
+    <div class="flex h-screen overflow-hidden">
+
+        <!-- Mobile Sidebar Overlay -->
+        <div id="sidebar-overlay" class="fixed inset-0 bg-gray-900/50 z-30 hidden md:hidden"></div>
+
+        <!-- Sidebar -->
+        <aside id="sidebar" class="fixed md:relative z-40 w-72 bg-gray-900 text-gray-300 flex flex-col h-screen transition-transform duration-300 -translate-x-full md:translate-x-0">
+            <div class="h-16 flex items-center px-6 bg-gray-950 border-b border-gray-800">
+                <i class="fa-solid fa-cart-shopping text-blue-500 text-2xl mr-3"></i>
+                <span class="font-heading text-white text-xl font-bold tracking-wider">eBazaar Panel</span>
+            </div>
+            <nav class="flex-1 overflow-y-auto sidebar-scroll py-4 px-3 space-y-1">
+                <!-- 1. Dashboard -->
+                <div>
+                    <button onclick="toggleMenu('dashboard')" class="w-full flex items-center justify-between px-3 py-2.5 rounded-lg hover:bg-gray-800 hover:text-white transition-colors">
+                        <div class="flex items-center"><i class="fa-solid fa-chart-line w-6 text-center"></i><span class="ml-3 font-medium">Dashboard</span></div>
+                        <i id="dashboard-icon" class="fa-solid fa-chevron-down text-xs transition-transform duration-300"></i>
+                    </button>
+                    <ul id="dashboard" class="submenu ml-9 mt-1 space-y-1 text-sm">
+                        <li><a href="index.html" class="block py-1.5 px-3 rounded-md hover:bg-gray-800 hover:text-white">Overview</a></li>
+                        <li><a href="sales.html" class="block py-1.5 px-3 rounded-md hover:bg-gray-800 hover:text-white">Sales</a></li>
+                        <li><a href="revenue.html" class="block py-1.5 px-3 rounded-md hover:bg-gray-800 hover:text-white">Revenue</a></li>
+                        <li><a href="recent-orders.html" class="block py-1.5 px-3 rounded-md hover:bg-gray-800 hover:text-white">Recent Orders</a></li>
+                        <li><a href="top-products.html" class="block py-1.5 px-3 rounded-md hover:bg-gray-800 hover:text-white">Top Products</a></li>
+                        <li><a href="visitors.html" class="block py-1.5 px-3 rounded-md hover:bg-gray-800 hover:text-white">Visitors</a></li>
+                    </ul>
+                </div>
+
+                <!-- 2. Products -->
+                <div>
+                    <button onclick="toggleMenu('products')" class="w-full flex items-center justify-between px-3 py-2.5 rounded-lg hover:bg-gray-800 hover:text-white transition-colors">
+                        <div class="flex items-center">
+                            <i class="fa-solid fa-box-open w-6 text-center"></i>
+                            <span class="ml-3 font-medium">Products</span>
+                        </div>
+                        <i id="products-icon" class="fa-solid fa-chevron-down text-xs transition-transform duration-300"></i>
+                    </button>
+                    <ul id="products" class="submenu ml-9 mt-1 space-y-1 text-sm">
+                        <li><a href="products.html" class="block py-1.5 px-3 rounded-md hover:bg-gray-800 hover:text-white">All Products</a></li>
+                        <li><a href="add-product.html" class="block py-1.5 px-3 rounded-md hover:bg-gray-800 hover:text-white">Add New</a></li>
+                        <li><a href="categories.html" class="block py-1.5 px-3 rounded-md hover:bg-gray-800 hover:text-white">Categories</a></li>
+                        <li><a href="subcategories.html" class="block py-1.5 px-3 rounded-md hover:bg-gray-800 hover:text-white">Subcategories</a></li>
+                        <li><a href="brands.html" class="block py-1.5 px-3 rounded-md hover:bg-gray-800 hover:text-white">Brands</a></li>
+                        <li><a href="tags.html" class="block py-1.5 px-3 rounded-md hover:bg-gray-800 hover:text-white">Tags</a></li>
+                        <li><a href="reviews.html" class="block py-1.5 px-3 rounded-md hover:bg-gray-800 hover:text-white">Reviews</a></li>
+                        <li><a href="inventory.html" class="block py-1.5 px-3 rounded-md hover:bg-gray-800 hover:text-white">Inventory</a></li>
+                        <li><a href="variations.html" class="block py-1.5 px-3 rounded-md hover:bg-gray-800 hover:text-white">Variations</a></li>
+                        <li><a href="attributes.html" class="block py-1.5 px-3 rounded-md hover:bg-gray-800 hover:text-white">Attributes</a></li>
+                        <li><a href="bulk-upload.html" class="block py-1.5 px-3 rounded-md hover:bg-gray-800 hover:text-white">Bulk Upload</a></li>
+                        <li><a href="import-export.html" class="block py-1.5 px-3 rounded-md hover:bg-gray-800 hover:text-white">Import/Export</a></li>
+                    </ul>
+                </div>
+
+                <!-- 3. Orders -->
+                <div>
+                    <button onclick="toggleMenu('orders')" class="w-full flex items-center justify-between px-3 py-2.5 rounded-lg hover:bg-gray-800 hover:text-white transition-colors">
+                        <div class="flex items-center">
+                            <i class="fa-solid fa-bag-shopping w-6 text-center"></i>
+                            <span class="ml-3 font-medium">Orders</span>
+                        </div>
+                        <i id="orders-icon" class="fa-solid fa-chevron-down text-xs transition-transform duration-300"></i>
+                    </button>
+                    <ul id="orders" class="submenu ml-9 mt-1 space-y-1 text-sm">
+                        <li><a href="orders.html" class="block py-1.5 px-3 rounded-md hover:bg-gray-800 hover:text-white">All Orders</a></li>
+                        <li><a href="pending-orders.html" class="block py-1.5 px-3 rounded-md hover:bg-gray-800 hover:text-white">Pending</a></li>
+                        <li><a href="processing-orders.html" class="block py-1.5 px-3 rounded-md hover:bg-gray-800 hover:text-white">Processing</a></li>
+                        <li><a href="completed-orders.html" class="block py-1.5 px-3 rounded-md hover:bg-gray-800 hover:text-white">Completed</a></li>
+                        <li><a href="cancelled-orders.html" class="block py-1.5 px-3 rounded-md hover:bg-gray-800 hover:text-white">Cancelled</a></li>
+                        <li><a href="returned-orders.html" class="block py-1.5 px-3 rounded-md hover:bg-gray-800 hover:text-white">Returned</a></li>
+                        <li><a href="invoices.html" class="block py-1.5 px-3 rounded-md hover:bg-gray-800 hover:text-white">Invoices</a></li>
+                        <li><a href="tracking.html" class="block py-1.5 px-3 rounded-md hover:bg-gray-800 hover:text-white">Tracking</a></li>
+                        <li><a href="shipments.html" class="block py-1.5 px-3 rounded-md hover:bg-gray-800 hover:text-white">Shipments</a></li>
+                    </ul>
+                </div>
+
+                <!-- 4. Customers -->
+                <div>
+                    <button onclick="toggleMenu('customers')" class="w-full flex items-center justify-between px-3 py-2.5 rounded-lg hover:bg-gray-800 hover:text-white transition-colors">
+                        <div class="flex items-center">
+                            <i class="fa-solid fa-users w-6 text-center"></i>
+                            <span class="ml-3 font-medium">Customers</span>
+                        </div>
+                        <i id="customers-icon" class="fa-solid fa-chevron-down text-xs transition-transform duration-300"></i>
+                    </button>
+                    <ul id="customers" class="submenu ml-9 mt-1 space-y-1 text-sm">
+                        <li><a href="customers.html" class="block py-1.5 px-3 rounded-md hover:bg-gray-800 hover:text-white">All Customers</a></li>
+                        <li><a href="customer-groups.html" class="block py-1.5 px-3 rounded-md hover:bg-gray-800 hover:text-white">Groups</a></li>
+                        <li><a href="wishlists.html" class="block py-1.5 px-3 rounded-md hover:bg-gray-800 hover:text-white">Wishlists</a></li>
+                        <li><a href="customer-support.html" class="block py-1.5 px-3 rounded-md hover:bg-gray-800 hover:text-white">Support</a></li>
+                    </ul>
+                </div>
+
+                <!-- 5. Vendors -->
+                <div>
+                    <button onclick="toggleMenu('vendors')" class="w-full flex items-center justify-between px-3 py-2.5 rounded-lg hover:bg-gray-800 hover:text-white transition-colors">
+                        <div class="flex items-center">
+                            <i class="fa-solid fa-store w-6 text-center"></i>
+                            <span class="ml-3 font-medium">Vendors</span>
+                        </div>
+                        <i id="vendors-icon" class="fa-solid fa-chevron-down text-xs transition-transform duration-300 rotate-180"></i>
+                    </button>
+                    <ul id="vendors" class="submenu open ml-9 mt-1 space-y-1 text-sm">
+                        <li><a href="vendors.html" class="block py-1.5 px-3 rounded-md bg-gray-800 text-white">All Vendors</a></li>
+                        <li><a href="vendor-requests.html" class="block py-1.5 px-3 rounded-md hover:bg-gray-800 hover:text-white">Requests</a></li>
+                        <li><a href="vendor-products.html" class="block py-1.5 px-3 rounded-md hover:bg-gray-800 hover:text-white">Products</a></li>
+                        <li><a href="vendor-withdrawals.html" class="block py-1.5 px-3 rounded-md hover:bg-gray-800 hover:text-white">Withdrawals</a></li>
+                        <li><a href="vendor-commissions.html" class="block py-1.5 px-3 rounded-md hover:bg-gray-800 hover:text-white">Commissions</a></li>
+                    </ul>
+                </div>
+
+                <!-- 6. Content -->
+                <div>
+                    <button onclick="toggleMenu('content')" class="w-full flex items-center justify-between px-3 py-2.5 rounded-lg hover:bg-gray-800 hover:text-white transition-colors">
+                        <div class="flex items-center">
+                            <i class="fa-solid fa-layer-group w-6 text-center"></i>
+                            <span class="ml-3 font-medium">Content</span>
+                        </div>
+                        <i id="content-icon" class="fa-solid fa-chevron-down text-xs transition-transform duration-300"></i>
+                    </button>
+                    <ul id="content" class="submenu ml-9 mt-1 space-y-1 text-sm">
+                        <li><a href="categories.html" class="block py-1.5 px-3 rounded-md hover:bg-gray-800 hover:text-white">Categories</a></li>
+                        <li><a href="subcategories.html" class="block py-1.5 px-3 rounded-md hover:bg-gray-800 hover:text-white">Subcategories</a></li>
+                        <li><a href="brands.html" class="block py-1.5 px-3 rounded-md hover:bg-gray-800 hover:text-white">Brands</a></li>
+                        <li><a href="banners.html" class="block py-1.5 px-3 rounded-md hover:bg-gray-800 hover:text-white">Banners</a></li>
+                        <li><a href="sliders.html" class="block py-1.5 px-3 rounded-md hover:bg-gray-800 hover:text-white">Sliders</a></li>
+                        <li><a href="pages.html" class="block py-1.5 px-3 rounded-md hover:bg-gray-800 hover:text-white">Pages</a></li>
+                        <li><a href="blogs.html" class="block py-1.5 px-3 rounded-md hover:bg-gray-800 hover:text-white">Blogs</a></li>
+                        <li><a href="faqs.html" class="block py-1.5 px-3 rounded-md hover:bg-gray-800 hover:text-white">FAQs</a></li>
+                        <li><a href="testimonials.html" class="block py-1.5 px-3 rounded-md hover:bg-gray-800 hover:text-white">Testimonials</a></li>
+                    </ul>
+                </div>
+
+                <!-- 7. Marketing -->
+                <div>
+                    <button onclick="toggleMenu('marketing')" class="w-full flex items-center justify-between px-3 py-2.5 rounded-lg hover:bg-gray-800 hover:text-white transition-colors">
+                        <div class="flex items-center">
+                            <i class="fa-solid fa-bullhorn w-6 text-center"></i>
+                            <span class="ml-3 font-medium">Marketing</span>
+                        </div>
+                        <i id="marketing-icon" class="fa-solid fa-chevron-down text-xs transition-transform duration-300"></i>
+                    </button>
+                    <ul id="marketing" class="submenu ml-9 mt-1 space-y-1 text-sm">
+                        <li><a href="#" class="block py-1.5 px-3 rounded-md hover:bg-gray-800 hover:text-white">Coupons</a></li>
+                        <li><a href="#" class="block py-1.5 px-3 rounded-md hover:bg-gray-800 hover:text-white">Campaigns</a></li>
+                        <li><a href="#" class="block py-1.5 px-3 rounded-md hover:bg-gray-800 hover:text-white">Flash Sales</a></li>
+                        <li><a href="#" class="block py-1.5 px-3 rounded-md hover:bg-gray-800 hover:text-white">Email</a></li>
+                        <li><a href="#" class="block py-1.5 px-3 rounded-md hover:bg-gray-800 hover:text-white">Push Notifications</a></li>
+                        <li><a href="#" class="block py-1.5 px-3 rounded-md hover:bg-gray-800 hover:text-white">SMS</a></li>
+                        <li><a href="#" class="block py-1.5 px-3 rounded-md hover:bg-gray-800 hover:text-white">Referrals</a></li>
+                        <li><a href="#" class="block py-1.5 px-3 rounded-md hover:bg-gray-800 hover:text-white">Affiliates</a></li>
+                    </ul>
+                </div>
+
+                <!-- 8. Payments -->
+                <div>
+                    <button onclick="toggleMenu('payments')" class="w-full flex items-center justify-between px-3 py-2.5 rounded-lg hover:bg-gray-800 hover:text-white transition-colors">
+                        <div class="flex items-center">
+                            <i class="fa-solid fa-credit-card w-6 text-center"></i>
+                            <span class="ml-3 font-medium">Payments</span>
+                        </div>
+                        <i id="payments-icon" class="fa-solid fa-chevron-down text-xs transition-transform duration-300"></i>
+                    </button>
+                    <ul id="payments" class="submenu ml-9 mt-1 space-y-1 text-sm">
+                        <li><a href="#" class="block py-1.5 px-3 rounded-md hover:bg-gray-800 hover:text-white">Methods</a></li>
+                        <li><a href="#" class="block py-1.5 px-3 rounded-md hover:bg-gray-800 hover:text-white">Transactions</a></li>
+                        <li><a href="#" class="block py-1.5 px-3 rounded-md hover:bg-gray-800 hover:text-white">Refunds</a></li>
+                        <li><a href="#" class="block py-1.5 px-3 rounded-md hover:bg-gray-800 hover:text-white">Wallet</a></li>
+                        <li><a href="#" class="block py-1.5 px-3 rounded-md hover:bg-gray-800 hover:text-white">Payouts</a></li>
+                    </ul>
+                </div>
+
+                <!-- 9. Shipping -->
+                <div>
+                    <button onclick="toggleMenu('shipping')" class="w-full flex items-center justify-between px-3 py-2.5 rounded-lg hover:bg-gray-800 hover:text-white transition-colors">
+                        <div class="flex items-center">
+                            <i class="fa-solid fa-truck-fast w-6 text-center"></i>
+                            <span class="ml-3 font-medium">Shipping</span>
+                        </div>
+                        <i id="shipping-icon" class="fa-solid fa-chevron-down text-xs transition-transform duration-300"></i>
+                    </button>
+                    <ul id="shipping" class="submenu ml-9 mt-1 space-y-1 text-sm">
+                        <li><a href="#" class="block py-1.5 px-3 rounded-md hover:bg-gray-800 hover:text-white">Methods</a></li>
+                        <li><a href="#" class="block py-1.5 px-3 rounded-md hover:bg-gray-800 hover:text-white">Zones</a></li>
+                        <li><a href="#" class="block py-1.5 px-3 rounded-md hover:bg-gray-800 hover:text-white">Charges</a></li>
+                        <li><a href="#" class="block py-1.5 px-3 rounded-md hover:bg-gray-800 hover:text-white">Couriers</a></li>
+                        <li><a href="tracking.html" class="block py-1.5 px-3 rounded-md hover:bg-gray-800 hover:text-white">Tracking</a></li>
+                    </ul>
+                </div>
+
+                <!-- 10. Inventory -->
+                <div>
+                    <button onclick="toggleMenu('inventory')" class="w-full flex items-center justify-between px-3 py-2.5 rounded-lg hover:bg-gray-800 hover:text-white transition-colors">
+                        <div class="flex items-center">
+                            <i class="fa-solid fa-boxes-stacked w-6 text-center"></i>
+                            <span class="ml-3 font-medium">Inventory</span>
+                        </div>
+                        <i id="inventory-icon" class="fa-solid fa-chevron-down text-xs transition-transform duration-300"></i>
+                    </button>
+                    <ul id="inventory" class="submenu ml-9 mt-1 space-y-1 text-sm">
+                        <li><a href="#" class="block py-1.5 px-3 rounded-md hover:bg-gray-800 hover:text-white">Stock</a></li>
+                        <li><a href="#" class="block py-1.5 px-3 rounded-md hover:bg-gray-800 hover:text-white">Alerts</a></li>
+                        <li><a href="#" class="block py-1.5 px-3 rounded-md hover:bg-gray-800 hover:text-white">Purchases</a></li>
+                        <li><a href="#" class="block py-1.5 px-3 rounded-md hover:bg-gray-800 hover:text-white">Suppliers</a></li>
+                    </ul>
+                </div>
+
+                <!-- 11. Reports -->
+                <div>
+                    <button onclick="toggleMenu('reports')" class="w-full flex items-center justify-between px-3 py-2.5 rounded-lg hover:bg-gray-800 hover:text-white transition-colors">
+                        <div class="flex items-center">
+                            <i class="fa-solid fa-chart-pie w-6 text-center"></i>
+                            <span class="ml-3 font-medium">Reports</span>
+                        </div>
+                        <i id="reports-icon" class="fa-solid fa-chevron-down text-xs transition-transform duration-300"></i>
+                    </button>
+                    <ul id="reports" class="submenu ml-9 mt-1 space-y-1 text-sm">
+                        <li><a href="sales.html" class="block py-1.5 px-3 rounded-md hover:bg-gray-800 hover:text-white">Sales</a></li>
+                        <li><a href="#" class="block py-1.5 px-3 rounded-md hover:bg-gray-800 hover:text-white">Products</a></li>
+                        <li><a href="#" class="block py-1.5 px-3 rounded-md hover:bg-gray-800 hover:text-white">Customers</a></li>
+                        <li><a href="#" class="block py-1.5 px-3 rounded-md hover:bg-gray-800 hover:text-white">Taxes</a></li>
+                        <li><a href="#" class="block py-1.5 px-3 rounded-md hover:bg-gray-800 hover:text-white">Profit/Loss</a></li>
+                        <li><a href="#" class="block py-1.5 px-3 rounded-md hover:bg-gray-800 hover:text-white">Abandoned Cart</a></li>
+                    </ul>
+                </div>
+
+                <!-- 12. Users & Roles -->
+                <div>
+                    <button onclick="toggleMenu('users')" class="w-full flex items-center justify-between px-3 py-2.5 rounded-lg hover:bg-gray-800 hover:text-white transition-colors">
+                        <div class="flex items-center">
+                            <i class="fa-solid fa-user-shield w-6 text-center"></i>
+                            <span class="ml-3 font-medium">Users & Roles</span>
+                        </div>
+                        <i id="users-icon" class="fa-solid fa-chevron-down text-xs transition-transform duration-300"></i>
+                    </button>
+                    <ul id="users" class="submenu ml-9 mt-1 space-y-1 text-sm">
+                        <li><a href="#" class="block py-1.5 px-3 rounded-md hover:bg-gray-800 hover:text-white">Admins</a></li>
+                        <li><a href="#" class="block py-1.5 px-3 rounded-md hover:bg-gray-800 hover:text-white">Staff</a></li>
+                        <li><a href="#" class="block py-1.5 px-3 rounded-md hover:bg-gray-800 hover:text-white">Roles</a></li>
+                        <li><a href="#" class="block py-1.5 px-3 rounded-md hover:bg-gray-800 hover:text-white">Logs</a></li>
+                    </ul>
+                </div>
+
+                <!-- 13. Customization -->
+                <div>
+                    <button onclick="toggleMenu('customization')" class="w-full flex items-center justify-between px-3 py-2.5 rounded-lg hover:bg-gray-800 hover:text-white transition-colors">
+                        <div class="flex items-center">
+                            <i class="fa-solid fa-paint-roller w-6 text-center"></i>
+                            <span class="ml-3 font-medium">Customization</span>
+                        </div>
+                        <i id="customization-icon" class="fa-solid fa-chevron-down text-xs transition-transform duration-300"></i>
+                    </button>
+                    <ul id="customization" class="submenu ml-9 mt-1 space-y-1 text-sm">
+                        <li><a href="#" class="block py-1.5 px-3 rounded-md hover:bg-gray-800 hover:text-white">Themes</a></li>
+                        <li><a href="#" class="block py-1.5 px-3 rounded-md hover:bg-gray-800 hover:text-white">Homepage</a></li>
+                        <li><a href="#" class="block py-1.5 px-3 rounded-md hover:bg-gray-800 hover:text-white">Menus</a></li>
+                        <li><a href="#" class="block py-1.5 px-3 rounded-md hover:bg-gray-800 hover:text-white">Footer</a></li>
+                        <li><a href="#" class="block py-1.5 px-3 rounded-md hover:bg-gray-800 hover:text-white">Header</a></li>
+                        <li><a href="#" class="block py-1.5 px-3 rounded-md hover:bg-gray-800 hover:text-white">SEO</a></li>
+                    </ul>
+                </div>
+
+                <!-- 14. Communication -->
+                <div>
+                    <button onclick="toggleMenu('communication')" class="w-full flex items-center justify-between px-3 py-2.5 rounded-lg hover:bg-gray-800 hover:text-white transition-colors">
+                        <div class="flex items-center">
+                            <i class="fa-solid fa-comments w-6 text-center"></i>
+                            <span class="ml-3 font-medium">Communication</span>
+                        </div>
+                        <i id="communication-icon" class="fa-solid fa-chevron-down text-xs transition-transform duration-300"></i>
+                    </button>
+                    <ul id="communication" class="submenu ml-9 mt-1 space-y-1 text-sm">
+                        <li><a href="#" class="block py-1.5 px-3 rounded-md hover:bg-gray-800 hover:text-white">Chat</a></li>
+                        <li><a href="#" class="block py-1.5 px-3 rounded-md hover:bg-gray-800 hover:text-white">Tickets</a></li>
+                        <li><a href="#" class="block py-1.5 px-3 rounded-md hover:bg-gray-800 hover:text-white">Messages</a></li>
+                        <li><a href="#" class="block py-1.5 px-3 rounded-md hover:bg-gray-800 hover:text-white">Subscribers</a></li>
+                    </ul>
+                </div>
+
+                <!-- 15. Settings -->
+                <div>
+                    <button onclick="toggleMenu('settings')" class="w-full flex items-center justify-between px-3 py-2.5 rounded-lg hover:bg-gray-800 hover:text-white transition-colors">
+                        <div class="flex items-center">
+                            <i class="fa-solid fa-gear w-6 text-center"></i>
+                            <span class="ml-3 font-medium">Settings</span>
+                        </div>
+                        <i id="settings-icon" class="fa-solid fa-chevron-down text-xs transition-transform duration-300"></i>
+                    </button>
+                    <ul id="settings" class="submenu ml-9 mt-1 space-y-1 text-sm pb-4">
+                        <li><a href="settings.html" class="block py-1.5 px-3 rounded-md hover:bg-gray-800 hover:text-white">General</a></li>
+                        <li><a href="#" class="block py-1.5 px-3 rounded-md hover:bg-gray-800 hover:text-white">Store</a></li>
+                        <li><a href="#" class="block py-1.5 px-3 rounded-md hover:bg-gray-800 hover:text-white">Currency</a></li>
+                        <li><a href="#" class="block py-1.5 px-3 rounded-md hover:bg-gray-800 hover:text-white">Tax</a></li>
+                        <li><a href="#" class="block py-1.5 px-3 rounded-md hover:bg-gray-800 hover:text-white">Language</a></li>
+                        <li><a href="#" class="block py-1.5 px-3 rounded-md hover:bg-gray-800 hover:text-white">Email</a></li>
+                        <li><a href="#" class="block py-1.5 px-3 rounded-md hover:bg-gray-800 hover:text-white">SMS</a></li>
+                        <li><a href="#" class="block py-1.5 px-3 rounded-md hover:bg-gray-800 hover:text-white">API</a></li>
+                        <li><a href="#" class="block py-1.5 px-3 rounded-md hover:bg-gray-800 hover:text-white">Security</a></li>
+                    </ul>
+                </div>
+            </nav>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="flex-1 flex flex-col bg-gray-50 dark:bg-gray-900 overflow-hidden transition-colors duration-300">
+
+            <!-- Top Header -->
+            <header class="h-16 bg-white dark:bg-gray-800 shadow-sm border-b border-transparent dark:border-gray-700 flex items-center justify-between px-6 z-10 transition-colors duration-300">
+                <div class="flex items-center">
+                    <button id="sidebar-toggle" class="md:hidden mr-4 text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-white focus:outline-none">
+                        <i class="fa-solid fa-bars text-xl"></i>
+                    </button>
+                    <h2 class="text-xl font-semibold text-gray-800 dark:text-white">Vendor Details</h2>
+                </div>
+                <div class="flex items-center space-x-5 text-gray-500 dark:text-gray-400">
+                    <button id="theme-toggle" class="hover:text-gray-700 dark:hover:text-white focus:outline-none">
+                        <i id="theme-icon" class="fa-solid fa-moon text-xl transition-transform"></i>
+                    </button>
+                    <button class="hover:text-gray-700 dark:hover:text-white"><i class="fa-regular fa-bell text-xl"></i></button>
+                    <div class="relative">
+                        <button id="user-menu-button" class="w-8 h-8 rounded-full bg-blue-500 text-white flex items-center justify-center font-bold focus:outline-none ring-2 ring-transparent hover:ring-blue-300 transition-all">A</button>
+                        <div id="user-dropdown" class="hidden absolute right-0 mt-2 w-48 bg-white dark:bg-gray-800 rounded-md shadow-lg py-1 border border-gray-100 dark:border-gray-700 z-50">
+                            <div class="px-4 py-2 border-b border-gray-100 dark:border-gray-700">
+                                <p class="text-sm font-semibold text-gray-800 dark:text-white">Admin User</p>
+                                <p class="text-xs text-gray-500 dark:text-gray-400">admin@ebazaar.com</p>
+                            </div>
+                            <a href="profile.html" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700"><i class="fa-solid fa-user mr-2"></i> Update Profile</a>
+                            <a href="settings.html" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700"><i class="fa-solid fa-gear mr-2"></i> Settings</a>
+                            <div class="border-t border-gray-100 dark:border-gray-700 mt-1"></div>
+                            <a href="#" class="block px-4 py-2 text-sm text-red-600 dark:text-red-400 hover:bg-gray-100 dark:hover:bg-gray-700"><i class="fa-solid fa-arrow-right-from-bracket mr-2"></i> Logout</a>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Page Content -->
+            <div class="flex-1 overflow-y-auto p-6">
+
+                <!-- Header & Actions -->
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-6">
+                    <div>
+                        <a href="vendors.html" class="inline-flex items-center text-xs font-medium text-blue-600 dark:text-blue-400 hover:underline mb-1"><i class="fa-solid fa-arrow-left mr-1.5"></i> Back to All Vendors</a>
+                        <h2 id="vnd-heading-name" class="text-2xl font-bold text-gray-800 dark:text-white">TechZone BD</h2>
+                        <p id="vnd-meta" class="text-sm text-gray-500 dark:text-gray-400 mt-0.5">Vendor ID #VND-2001 • Electronics • Joined Jan 12, 2025</p>
+                    </div>
+                    <div class="flex flex-wrap gap-3">
+                        <button type="button" class="px-4 py-2 border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-200 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors shadow-sm text-sm font-medium"><i class="fa-solid fa-envelope mr-2"></i> Message Vendor</button>
+                        <button type="button" class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors shadow-sm text-sm font-medium"><i class="fa-solid fa-pen-to-square mr-2"></i> Edit Store</button>
+                    </div>
+                </div>
+
+                <!-- Vendor Details Grid -->
+                <div class="grid grid-cols-1 xl:grid-cols-3 gap-6 mb-6">
+                    <!-- Left Profile Card -->
+                    <div class="space-y-6">
+                        <div class="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 p-6 text-center transition-colors duration-300">
+                            <div id="vnd-avatar" class="w-20 h-20 rounded-full bg-blue-600 text-white text-2xl font-bold flex items-center justify-center mx-auto">TZ</div>
+                            <h3 id="vnd-store-name" class="text-lg font-bold text-gray-800 dark:text-white mt-4">TechZone BD</h3>
+                            <p id="vnd-owner-email" class="text-sm text-gray-500 dark:text-gray-400">Rafiq Islam • techzone@ebazaar.com</p>
+                            <div class="flex justify-center gap-2 mt-3">
+                                <span id="vnd-category-badge" class="bg-blue-100 dark:bg-blue-900 text-blue-800 dark:text-blue-300 text-xs font-medium px-2.5 py-0.5 rounded-full">Electronics</span>
+                                <span id="vnd-status" class="bg-green-100 dark:bg-green-900 text-green-800 dark:text-green-300 text-xs font-medium px-2.5 py-0.5 rounded-full">Active</span>
+                            </div>
+                            <div class="mt-3 text-yellow-400 text-sm font-semibold">
+                                <i class="fa-solid fa-star"></i> <span id="vnd-rating">4.9</span> <span class="text-gray-400 font-normal">store rating</span>
+                            </div>
+                            <div class="grid grid-cols-3 gap-3 mt-6 pt-5 border-t border-gray-100 dark:border-gray-700">
+                                <div><p id="vnd-products-count" class="text-lg font-bold text-gray-800 dark:text-white">128</p><p class="text-xs text-gray-500 dark:text-gray-400">Products</p></div>
+                                <div><p id="vnd-total-sales" class="text-lg font-bold text-gray-800 dark:text-white">.5k</p><p class="text-xs text-gray-500 dark:text-gray-400">Sales</p></div>
+                                <div><p id="vnd-commission" class="text-lg font-bold text-gray-800 dark:text-white">8%</p><p class="text-xs text-gray-500 dark:text-gray-400">Fee</p></div>
+                            </div>
+                        </div>
+
+                        <div class="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 p-6 transition-colors duration-300">
+                            <h3 class="text-lg font-bold text-gray-800 dark:text-white mb-4">Contact & Store Info</h3>
+                            <div class="space-y-3 text-sm">
+                                <div class="flex items-start gap-3"><i class="fa-solid fa-phone w-5 text-gray-400 mt-0.5"></i><span id="vnd-phone" class="text-gray-700 dark:text-gray-300">+880 1712-345678</span></div>
+                                <div class="flex items-start gap-3"><i class="fa-solid fa-envelope w-5 text-gray-400 mt-0.5"></i><span id="vnd-email" class="text-gray-700 dark:text-gray-300">techzone@ebazaar.com</span></div>
+                                <div class="flex items-start gap-3"><i class="fa-solid fa-location-dot w-5 text-gray-400 mt-0.5"></i><span id="vnd-address" class="text-gray-700 dark:text-gray-300">Level 4, Multiplan Center, New Elephant Road, Dhaka</span></div>
+                            </div>
+                            <div class="mt-5 pt-4 border-t border-gray-100 dark:border-gray-700 flex items-center justify-between">
+                                <span class="text-sm font-medium text-gray-700 dark:text-gray-200">Store Active</span>
+                                <label class="relative inline-flex items-center cursor-pointer">
+                                    <input id="vnd-active-toggle" type="checkbox" class="sr-only peer" checked>
+                                    <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none rounded-full peer dark:bg-gray-700 peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Financials & Verification -->
+                    <div class="xl:col-span-2 space-y-6">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                            <div class="bg-white dark:bg-gray-800 p-5 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700">
+                                <p class="text-xs font-medium text-gray-500 dark:text-gray-400">Gross Revenue</p>
+                                <p id="vnd-kpi-revenue" class="text-xl font-bold text-gray-800 dark:text-white mt-2">,500</p>
+                            </div>
+                            <div class="bg-white dark:bg-gray-800 p-5 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700">
+                                <p class="text-xs font-medium text-gray-500 dark:text-gray-400">Commission Earned</p>
+                                <p id="vnd-kpi-fee" class="text-xl font-bold text-green-600 dark:text-green-400 mt-2">,880</p>
+                            </div>
+                            <div class="bg-white dark:bg-gray-800 p-5 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700">
+                                <p class="text-xs font-medium text-gray-500 dark:text-gray-400">Net Paid Out</p>
+                                <p id="vnd-kpi-paid" class="text-xl font-bold text-gray-800 dark:text-white mt-2">,420</p>
+                            </div>
+                            <div class="bg-white dark:bg-gray-800 p-5 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700">
+                                <p class="text-xs font-medium text-gray-500 dark:text-gray-400">Pending Balance</p>
+                                <p id="vnd-kpi-pending" class="text-xl font-bold text-orange-500 mt-2">,200</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 p-6 transition-colors duration-300">
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                                <h3 class="text-lg font-bold text-gray-800 dark:text-white">Store Verification & Overview</h3>
+                                <div class="flex flex-wrap gap-2 text-xs font-medium">
+                                    <span class="bg-green-100 dark:bg-green-900/40 text-green-700 dark:text-green-300 px-2.5 py-1 rounded"><i class="fa-solid fa-check mr-1"></i>NID Verified</span>
+                                    <span class="bg-green-100 dark:bg-green-900/40 text-green-700 dark:text-green-300 px-2.5 py-1 rounded"><i class="fa-solid fa-check mr-1"></i>Trade License</span>
+                                    <span class="bg-blue-100 dark:bg-blue-900/40 text-blue-700 dark:text-blue-300 px-2.5 py-1 rounded"><i class="fa-solid fa-building-columns mr-1"></i>Bank Linked</span>
+                                </div>
+                            </div>
+                            <p id="vnd-bio" class="text-sm text-gray-600 dark:text-gray-300 leading-relaxed">Authorized electronics reseller specializing in gaming peripherals, audio gear, smart accessories, and fast warranty support across Bangladesh.</p>
+                            <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-5 pt-4 border-t border-gray-100 dark:border-gray-700 text-sm">
+                                <div><p class="text-xs text-gray-500 dark:text-gray-400">Joined</p><p id="vnd-joined" class="font-semibold text-gray-800 dark:text-white mt-0.5">Jan 12, 2025</p></div>
+                                <div><p class="text-xs text-gray-500 dark:text-gray-400">Fulfillment</p><p id="vnd-fulfill" class="font-semibold text-green-600 dark:text-green-400 mt-0.5">97.8%</p></div>
+                                <div><p class="text-xs text-gray-500 dark:text-gray-400">Response Time</p><p id="vnd-response" class="font-semibold text-gray-800 dark:text-white mt-0.5">14 mins</p></div>
+                                <div><p class="text-xs text-gray-500 dark:text-gray-400">Payout Method</p><p id="vnd-payout" class="font-semibold text-gray-800 dark:text-white mt-0.5">Bank Transfer</p></div>
+                            </div>
+                        </div>
+
+                        <div class="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 p-6 transition-colors duration-300">
+                            <h3 class="text-lg font-bold text-gray-800 dark:text-white mb-3">Admin Notes</h3>
+                            <textarea rows="3" placeholder="Add internal note about this vendor..." class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-700 dark:text-gray-200 outline-none focus:ring-2 focus:ring-blue-500 text-sm">Top-performing seller with consistent stock updates and low return rate.</textarea>
+                            <button type="button" class="mt-3 px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors text-sm font-medium">Save Note</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Vendor Product List -->
+                <div class="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 p-6 transition-colors duration-300">
+                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 mb-5">
+                        <div>
+                            <h3 id="vnd-product-heading" class="text-lg font-bold text-gray-800 dark:text-white">Product List — TechZone BD</h3>
+                            <p class="text-xs text-gray-500 dark:text-gray-400 mt-0.5">All catalog items submitted by this vendor store.</p>
+                        </div>
+                        <div class="flex flex-col sm:flex-row gap-3">
+                            <div class="relative">
+                                <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 text-sm"></i>
+                                <input id="vnd-prod-search" type="text" placeholder="Search vendor products" class="w-full sm:w-56 pl-9 pr-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-700 dark:text-gray-200 outline-none focus:ring-2 focus:ring-blue-500 text-sm">
+                            </div>
+                            <a href="vendor-products.html" class="px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700 text-sm font-medium text-center">All Vendor Products</a>
+                        </div>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-sm text-left text-gray-500 dark:text-gray-400">
+                            <thead class="text-xs text-gray-700 dark:text-gray-300 uppercase bg-gray-50 dark:bg-gray-700 border-b border-gray-200 dark:border-gray-600">
+                                <tr>
+                                    <th class="px-6 py-3">Product</th>
+                                    <th class="px-6 py-3">SKU</th>
+                                    <th class="px-6 py-3">Category</th>
+                                    <th class="px-6 py-3">Price</th>
+                                    <th class="px-6 py-3">Stock</th>
+                                    <th class="px-6 py-3">Sales</th>
+                                    <th class="px-6 py-3">Status</th>
+                                    <th class="px-6 py-3 text-right">Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="vnd-product-rows"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- External JavaScript File -->
+    <script src="script.js"></script>
+    <script>
+        const vendorsData = {
+            'VND-2001': {
+                name: 'TechZone BD', owner: 'Rafiq Islam', email: 'techzone@ebazaar.com', phone: '+880 1712-345678',
+                address: 'Level 4, Multiplan Center, New Elephant Road, Dhaka', initials: 'TZ', color: 'bg-blue-600',
+                category: 'Electronics', catCls: 'bg-blue-100 dark:bg-blue-900 text-blue-800 dark:text-blue-300',
+                status: 'Active', statusCls: 'bg-green-100 dark:bg-green-900 text-green-800 dark:text-green-300', active: true,
+                rating: '4.9', productsCount: '128', salesShort: '$48.5k', commission: '8%', joined: 'Jan 12, 2025',
+                revenue: '$48,500', fee: '$3,880', paid: '$40,420', pending: '$4,200', fulfill: '97.8%', response: '14 mins', payout: 'Bank Transfer',
+                bio: 'Authorized electronics reseller specializing in gaming peripherals, audio gear, smart accessories, and fast warranty support across Bangladesh.',
+                products: [
+                    { name: 'Mechanical Keyboard RGB', sku: 'TZ-MK-104', category: 'Electronics', price: '$68.00', stock: 45, sales: 214, status: 'Approved' },
+                    { name: 'Wireless Headphones Pro', sku: 'TZ-WH-208', category: 'Electronics', price: '$129.00', stock: 32, sales: 186, status: 'Approved' },
+                    { name: 'USB-C Fast Charger 65W', sku: 'TZ-CH-065', category: 'Accessories', price: '$24.00', stock: 112, sales: 342, status: 'Approved' },
+                    { name: 'Gaming Mouse Wireless', sku: 'TZ-GM-301', category: 'Electronics', price: '$49.00', stock: 9, sales: 98, status: 'Pending' }
+                ]
+            },
+            'VND-2002': {
+                name: 'Fashion Hub', owner: 'Nadia Sultana', email: 'fhub@ebazaar.com', phone: '+880 1814-223344',
+                address: 'House 22, Road 7, Dhanmondi, Dhaka', initials: 'FH', color: 'bg-purple-600',
+                category: 'Fashion', catCls: 'bg-purple-100 dark:bg-purple-900 text-purple-800 dark:text-purple-300',
+                status: 'Active', statusCls: 'bg-green-100 dark:bg-green-900 text-green-800 dark:text-green-300', active: true,
+                rating: '4.7', productsCount: '214', salesShort: '$36.2k', commission: '10%', joined: 'Mar 04, 2025',
+                revenue: '$36,240', fee: '$3,624', paid: '$30,766', pending: '$1,850', fulfill: '95.4%', response: '22 mins', payout: 'bKash Merchant',
+                bio: 'Trend-forward apparel store delivering breathable cotton essentials, seasonal collections, and everyday fashion for men and women.',
+                products: [
+                    { name: 'Linen Summer Shirt', sku: 'FH-LS-112', category: 'Fashion', price: '$29.00', stock: 120, sales: 410, status: 'Approved' },
+                    { name: 'Cotton Oversized Tee', sku: 'FH-OT-045', category: 'Fashion', price: '$19.00', stock: 84, sales: 520, status: 'Approved' },
+                    { name: 'Slim Fit Chino Pants', sku: 'FH-CP-088', category: 'Fashion', price: '$34.00', stock: 15, sales: 164, status: 'Pending' }
+                ]
+            },
+            'VND-2003': {
+                name: 'HomeCraft Studio', owner: 'Tanvir Hossain', email: 'hc@ebazaar.com', phone: '+880 1916-554433',
+                address: 'Block C, Banani DOHS, Dhaka', initials: 'HC', color: 'bg-emerald-600',
+                category: 'Home & Living', catCls: 'bg-emerald-100 dark:bg-emerald-900 text-emerald-800 dark:text-emerald-300',
+                status: 'Active', statusCls: 'bg-green-100 dark:bg-green-900 text-green-800 dark:text-green-300', active: true,
+                rating: '4.6', productsCount: '76', salesShort: '$21.8k', commission: '12%', joined: 'Jun 21, 2025',
+                revenue: '$21,800', fee: '$2,616', paid: '$18,264', pending: '$920', fulfill: '93.1%', response: '30 mins', payout: 'Bank Transfer',
+                bio: 'Handcrafted home decor, sustainable bamboo lighting, and minimalist ceramic tableware crafted by local artisans.',
+                products: [
+                    { name: 'Handmade Bamboo Lamp', sku: 'HC-BL-019', category: 'Home & Living', price: '$42.00', stock: 34, sales: 145, status: 'Approved' },
+                    { name: 'Ceramic Coffee Set (6 pcs)', sku: 'HC-CC-060', category: 'Kitchenware', price: '$38.00', stock: 18, sales: 112, status: 'Approved' },
+                    { name: 'Woven Jute Table Runner', sku: 'HC-JT-014', category: 'Home Decor', price: '$16.00', stock: 62, sales: 94, status: 'Approved' }
+                ]
+            },
+            'VND-2004': {
+                name: 'Beauty Glow', owner: 'Sadia Rahman', email: 'glow@ebazaar.com', phone: '+880 1618-776655',
+                address: 'GEC Circle, Chattogram', initials: 'BG', color: 'bg-orange-500',
+                category: 'Skincare', catCls: 'bg-orange-100 dark:bg-orange-900 text-orange-800 dark:text-orange-300',
+                status: 'Suspended', statusCls: 'bg-red-100 dark:bg-red-900 text-red-800 dark:text-red-300', active: false,
+                rating: '3.9', productsCount: '42', salesShort: '$6.9k', commission: '10%', joined: 'Sep 11, 2025',
+                revenue: '$6,920', fee: '$692', paid: '$5,800', pending: '$428', fulfill: '82.5%', response: '1h 15m', payout: 'Nagad Merchant',
+                bio: 'Skincare and beauty essentials store currently under compliance review for product documentation updates.',
+                products: [
+                    { name: 'Unbranded Glow Cream', sku: 'BG-GC-007', category: 'Skincare', price: '$15.00', stock: 88, sales: 73, status: 'Flagged' },
+                    { name: 'Hydrating Face Serum 30ml', sku: 'BG-FS-030', category: 'Skincare', price: '$24.00', stock: 0, sales: 129, status: 'Pending' }
+                ]
+            }
+        };
+
+        const statusClasses = {
+            Approved: 'bg-green-100 dark:bg-green-900 text-green-800 dark:text-green-300',
+            Pending: 'bg-yellow-100 dark:bg-yellow-900 text-yellow-800 dark:text-yellow-300',
+            Flagged: 'bg-red-100 dark:bg-red-900 text-red-800 dark:text-red-300'
+        };
+
+        const params = new URLSearchParams(window.location.search);
+        const vId = vendorsData[params.get('id')] ? params.get('id') : 'VND-2001';
+        const v = vendorsData[vId];
+
+        document.title = `${v.name} - Vendor Details`;
+        document.getElementById('vnd-heading-name').textContent = v.name;
+        document.getElementById('vnd-meta').textContent = `Vendor ID #${vId} • ${v.category} • Joined ${v.joined}`;
+        const av = document.getElementById('vnd-avatar');
+        av.textContent = v.initials;
+        av.className = `w-20 h-20 rounded-full ${v.color} text-white text-2xl font-bold flex items-center justify-center mx-auto`;
+        document.getElementById('vnd-store-name').textContent = v.name;
+        document.getElementById('vnd-owner-email').textContent = `${v.owner} • ${v.email}`;
+        const cb = document.getElementById('vnd-category-badge');
+        cb.textContent = v.category;
+        cb.className = `${v.catCls} text-xs font-medium px-2.5 py-0.5 rounded-full`;
+        const st = document.getElementById('vnd-status');
+        st.textContent = v.status;
+        st.className = `${v.statusCls} text-xs font-medium px-2.5 py-0.5 rounded-full`;
+        document.getElementById('vnd-rating').textContent = v.rating;
+        document.getElementById('vnd-products-count').textContent = v.productsCount;
+        document.getElementById('vnd-total-sales').textContent = v.salesShort;
+        document.getElementById('vnd-commission').textContent = v.commission;
+        document.getElementById('vnd-phone').textContent = v.phone;
+        document.getElementById('vnd-email').textContent = v.email;
+        document.getElementById('vnd-address').textContent = v.address;
+        document.getElementById('vnd-active-toggle').checked = v.active;
+        document.getElementById('vnd-kpi-revenue').textContent = v.revenue;
+        document.getElementById('vnd-kpi-fee').textContent = v.fee;
+        document.getElementById('vnd-kpi-paid').textContent = v.paid;
+        document.getElementById('vnd-kpi-pending').textContent = v.pending;
+        document.getElementById('vnd-bio').textContent = v.bio;
+        document.getElementById('vnd-joined').textContent = v.joined;
+        document.getElementById('vnd-fulfill').textContent = v.fulfill;
+        document.getElementById('vnd-response').textContent = v.response;
+        document.getElementById('vnd-payout').textContent = v.payout;
+        document.getElementById('vnd-product-heading').textContent = `Product List — ${v.name}`;
+
+        const tbody = document.getElementById('vnd-product-rows');
+        function renderProducts(filterText = '') {
+            const q = filterText.trim().toLowerCase();
+            const list = v.products.filter(p => !q || p.name.toLowerCase().includes(q) || p.sku.toLowerCase().includes(q));
+            tbody.innerHTML = list.length ? list.map((p, i) => `
+                <tr class="${i < list.length - 1 ? 'border-b dark:border-gray-700' : ''} hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors">
+                    <td class="px-6 py-4 font-medium text-gray-900 dark:text-white">${p.name}</td>
+                    <td class="px-6 py-4">${p.sku}</td>
+                    <td class="px-6 py-4">${p.category}</td>
+                    <td class="px-6 py-4 font-semibold text-gray-800 dark:text-gray-200">${p.price}</td>
+                    <td class="px-6 py-4 ${p.stock === 0 ? 'text-red-500 font-semibold' : ''}">${p.stock}</td>
+                    <td class="px-6 py-4">${p.sales}</td>
+                    <td class="px-6 py-4"><span class="${statusClasses[p.status] || statusClasses.Approved} text-xs font-medium px-2.5 py-1 rounded-full">${p.status}</span></td>
+                    <td class="px-6 py-4 text-right whitespace-nowrap">
+                        <a href="products.html" title="View in Catalog" class="inline-block text-gray-500 hover:text-blue-600 dark:hover:text-blue-400 mr-3"><i class="fa-solid fa-eye"></i></a>
+                        <button type="button" title="Edit" class="text-gray-500 hover:text-green-600 dark:hover:text-green-400"><i class="fa-solid fa-pen-to-square"></i></button>
+                    </td>
+                </tr>
+            `).join('') : `<tr><td colspan="8" class="px-6 py-6 text-center text-gray-500 dark:text-gray-400">No products match your search.</td></tr>`;
+        }
+        renderProducts();
+        document.getElementById('vnd-prod-search').addEventListener('input', (e) => renderProducts(e.target.value));
+    </script>
+</body>
+</html>

@@ -11,8 +11,21 @@
     <script>
         tailwind.config = {
             darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Poppins', 'sans-serif'],
+                        heading: ['Lato', 'sans-serif'],
+                    },
+                },
+            },
         }
     </script>
+    
+    <!-- Google Fonts: Lato & Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700;900&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     
     <!-- FontAwesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -31,7 +44,7 @@
         <aside id="sidebar" class="fixed md:relative z-40 w-72 bg-gray-900 text-gray-300 flex flex-col h-screen transition-transform duration-300 -translate-x-full md:translate-x-0">
             <div class="h-16 flex items-center px-6 bg-gray-950 border-b border-gray-800">
                 <i class="fa-solid fa-cart-shopping text-blue-500 text-2xl mr-3"></i>
-                <span class="text-white text-xl font-bold tracking-wider">eBazaar Panel</span>
+                <span class="font-heading text-white text-xl font-bold tracking-wider">eBazaar Panel</span>
             </div>
             <nav class="flex-1 overflow-y-auto sidebar-scroll py-4 px-3 space-y-1">
                 <!-- 1. Dashboard -->
@@ -82,19 +95,18 @@
                             <i class="fa-solid fa-bag-shopping w-6 text-center"></i>
                             <span class="ml-3 font-medium">Orders</span>
                         </div>
-                        <i id="orders-icon" class="fa-solid fa-chevron-down text-xs transition-transform duration-300"></i>
+                        <i id="orders-icon" class="fa-solid fa-chevron-down text-xs transition-transform duration-300 rotate-180"></i>
                     </button>
-                    <ul id="orders" class="submenu ml-9 mt-1 space-y-1 text-sm">
+                    <ul id="orders" class="submenu open ml-9 mt-1 space-y-1 text-sm">
                         <li><a href="orders.html" class="block py-1.5 px-3 rounded-md bg-gray-800 text-white">All Orders</a></li>
                         <li><a href="pending-orders.html" class="block py-1.5 px-3 rounded-md hover:bg-gray-800 hover:text-white">Pending</a></li>
-                        <li><a href="#" class="block py-1.5 px-3 rounded-md hover:bg-gray-800 hover:text-white">Processing</a></li>
+                        <li><a href="processing-orders.html" class="block py-1.5 px-3 rounded-md hover:bg-gray-800 hover:text-white">Processing</a></li>
                         <li><a href="completed-orders.html" class="block py-1.5 px-3 rounded-md hover:bg-gray-800 hover:text-white">Completed</a></li>
                         <li><a href="cancelled-orders.html" class="block py-1.5 px-3 rounded-md hover:bg-gray-800 hover:text-white">Cancelled</a></li>
                         <li><a href="returned-orders.html" class="block py-1.5 px-3 rounded-md hover:bg-gray-800 hover:text-white">Returned</a></li>
-                        <li><a href="#" class="block py-1.5 px-3 rounded-md hover:bg-gray-800 hover:text-white">Invoices</a></li>
                         <li><a href="invoices.html" class="block py-1.5 px-3 rounded-md hover:bg-gray-800 hover:text-white">Invoices</a></li>
-                        <li><a href="#" class="block py-1.5 px-3 rounded-md hover:bg-gray-800 hover:text-white">Tracking</a></li>
-                        <li><a href="#" class="block py-1.5 px-3 rounded-md hover:bg-gray-800 hover:text-white">Shipments</a></li>
+                        <li><a href="tracking.html" class="block py-1.5 px-3 rounded-md hover:bg-gray-800 hover:text-white">Tracking</a></li>
+                        <li><a href="shipments.html" class="block py-1.5 px-3 rounded-md hover:bg-gray-800 hover:text-white">Shipments</a></li>
                     </ul>
                 </div>
 
@@ -108,12 +120,10 @@
                         <i id="customers-icon" class="fa-solid fa-chevron-down text-xs transition-transform duration-300"></i>
                     </button>
                     <ul id="customers" class="submenu ml-9 mt-1 space-y-1 text-sm">
-                        <li><a href="#" class="block py-1.5 px-3 rounded-md hover:bg-gray-800 hover:text-white">All Customers</a></li>
-                        <li><a href="#" class="block py-1.5 px-3 rounded-md hover:bg-gray-800 hover:text-white">Details</a></li>
-                        <li><a href="#" class="block py-1.5 px-3 rounded-md hover:bg-gray-800 hover:text-white">Groups</a></li>
-                        <li><a href="#" class="block py-1.5 px-3 rounded-md hover:bg-gray-800 hover:text-white">Reviews</a></li>
-                        <li><a href="#" class="block py-1.5 px-3 rounded-md hover:bg-gray-800 hover:text-white">Wishlists</a></li>
-                        <li><a href="#" class="block py-1.5 px-3 rounded-md hover:bg-gray-800 hover:text-white">Support</a></li>
+                        <li><a href="customers.html" class="block py-1.5 px-3 rounded-md hover:bg-gray-800 hover:text-white">All Customers</a></li>
+                        <li><a href="customer-groups.html" class="block py-1.5 px-3 rounded-md hover:bg-gray-800 hover:text-white">Groups</a></li>
+                        <li><a href="wishlists.html" class="block py-1.5 px-3 rounded-md hover:bg-gray-800 hover:text-white">Wishlists</a></li>
+                        <li><a href="customer-support.html" class="block py-1.5 px-3 rounded-md hover:bg-gray-800 hover:text-white">Support</a></li>
                     </ul>
                 </div>
 
@@ -127,11 +137,11 @@
                         <i id="vendors-icon" class="fa-solid fa-chevron-down text-xs transition-transform duration-300"></i>
                     </button>
                     <ul id="vendors" class="submenu ml-9 mt-1 space-y-1 text-sm">
-                        <li><a href="#" class="block py-1.5 px-3 rounded-md hover:bg-gray-800 hover:text-white">All Vendors</a></li>
-                        <li><a href="#" class="block py-1.5 px-3 rounded-md hover:bg-gray-800 hover:text-white">Requests</a></li>
-                        <li><a href="#" class="block py-1.5 px-3 rounded-md hover:bg-gray-800 hover:text-white">Products</a></li>
-                        <li><a href="#" class="block py-1.5 px-3 rounded-md hover:bg-gray-800 hover:text-white">Withdrawals</a></li>
-                        <li><a href="#" class="block py-1.5 px-3 rounded-md hover:bg-gray-800 hover:text-white">Commissions</a></li>
+                        <li><a href="vendors.html" class="block py-1.5 px-3 rounded-md hover:bg-gray-800 hover:text-white">All Vendors</a></li>
+                        <li><a href="vendor-requests.html" class="block py-1.5 px-3 rounded-md hover:bg-gray-800 hover:text-white">Requests</a></li>
+                        <li><a href="vendor-products.html" class="block py-1.5 px-3 rounded-md hover:bg-gray-800 hover:text-white">Products</a></li>
+                        <li><a href="vendor-withdrawals.html" class="block py-1.5 px-3 rounded-md hover:bg-gray-800 hover:text-white">Withdrawals</a></li>
+                        <li><a href="vendor-commissions.html" class="block py-1.5 px-3 rounded-md hover:bg-gray-800 hover:text-white">Commissions</a></li>
                     </ul>
                 </div>
 
@@ -148,12 +158,12 @@
                         <li><a href="categories.html" class="block py-1.5 px-3 rounded-md hover:bg-gray-800 hover:text-white">Categories</a></li>
                         <li><a href="subcategories.html" class="block py-1.5 px-3 rounded-md hover:bg-gray-800 hover:text-white">Subcategories</a></li>
                         <li><a href="brands.html" class="block py-1.5 px-3 rounded-md hover:bg-gray-800 hover:text-white">Brands</a></li>
-                        <li><a href="#" class="block py-1.5 px-3 rounded-md hover:bg-gray-800 hover:text-white">Banners</a></li>
-                        <li><a href="#" class="block py-1.5 px-3 rounded-md hover:bg-gray-800 hover:text-white">Sliders</a></li>
-                        <li><a href="#" class="block py-1.5 px-3 rounded-md hover:bg-gray-800 hover:text-white">Pages</a></li>
-                        <li><a href="#" class="block py-1.5 px-3 rounded-md hover:bg-gray-800 hover:text-white">Blogs</a></li>
-                        <li><a href="#" class="block py-1.5 px-3 rounded-md hover:bg-gray-800 hover:text-white">FAQs</a></li>
-                        <li><a href="#" class="block py-1.5 px-3 rounded-md hover:bg-gray-800 hover:text-white">Testimonials</a></li>
+                        <li><a href="banners.html" class="block py-1.5 px-3 rounded-md hover:bg-gray-800 hover:text-white">Banners</a></li>
+                        <li><a href="sliders.html" class="block py-1.5 px-3 rounded-md hover:bg-gray-800 hover:text-white">Sliders</a></li>
+                        <li><a href="pages.html" class="block py-1.5 px-3 rounded-md hover:bg-gray-800 hover:text-white">Pages</a></li>
+                        <li><a href="blogs.html" class="block py-1.5 px-3 rounded-md hover:bg-gray-800 hover:text-white">Blogs</a></li>
+                        <li><a href="faqs.html" class="block py-1.5 px-3 rounded-md hover:bg-gray-800 hover:text-white">FAQs</a></li>
+                        <li><a href="testimonials.html" class="block py-1.5 px-3 rounded-md hover:bg-gray-800 hover:text-white">Testimonials</a></li>
                     </ul>
                 </div>
 
@@ -210,7 +220,7 @@
                         <li><a href="#" class="block py-1.5 px-3 rounded-md hover:bg-gray-800 hover:text-white">Zones</a></li>
                         <li><a href="#" class="block py-1.5 px-3 rounded-md hover:bg-gray-800 hover:text-white">Charges</a></li>
                         <li><a href="#" class="block py-1.5 px-3 rounded-md hover:bg-gray-800 hover:text-white">Couriers</a></li>
-                        <li><a href="#" class="block py-1.5 px-3 rounded-md hover:bg-gray-800 hover:text-white">Tracking</a></li>
+                        <li><a href="tracking.html" class="block py-1.5 px-3 rounded-md hover:bg-gray-800 hover:text-white">Tracking</a></li>
                     </ul>
                 </div>
 
