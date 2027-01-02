@@ -93,14 +93,21 @@ main > div {
 
 /* Smooth transition for dropdowns */
 .submenu {
-    transition: max-height 0.3s ease-in-out;
+    transition: max-height 0.3s ease-in-out, padding 0.3s ease-in-out;
     max-height: 0;
+    padding-top: 0;
+    padding-bottom: 0;
     overflow: hidden;
 }
 
 .submenu.open {
     max-height: 600px; /* Arbitrary large height for animation */
     padding-bottom: 0.25rem;
+}
+
+/* Keep extra bottom breathing room only when the last Settings submenu is open */
+#settings.submenu.open {
+    padding-bottom: 0.75rem;
 }
 
 /* Subtle bottom border with comfortable spacing between sidebar main menu items */
